@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d71920">
+<meta name="description" content="Asiri Driving School, Walasmulla. Motorbike, three-wheeler and van driving lessons with exam practice.">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<title>Asiri Driving School – Walasmulla</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontlink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,700;1,800&display=swap">
+<style id="css">
+:root{--navy:#19191c;--navy-2:#303036;--primary:#d71920;--primary-d:#ad1119;--amber:#f2b544;--amber-d:#df9b24;--soft:#fff5f4;--panel:#fff;--line:#eadcda;--tx:#292629;--mut:#6d6264;--ok:#1a7f4b;--bad:#c0392b;--focus:#d71920;--shadow:0 1px 2px rgba(25,25,28,.06),0 6px 18px rgba(25,25,28,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff url("images/road-watermark.svg") center center / cover fixed;color:var(--tx);font:400 16px/1.7 Poppins,"Noto Sans Sinhala",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+footer :focus-visible,.fab:focus-visible{outline-color:var(--amber)}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.96);color:var(--navy);border-bottom:1px solid var(--line);transition:box-shadow .25s}
+header.scrolled{box-shadow:0 6px 22px rgba(25,25,28,.12)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-style:italic;font-size:1.15rem;color:var(--navy)}
+.brand img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#000}
+.brand b{color:#d62828}
+nav{display:flex;align-items:center}
+nav a:not(.btn){margin-left:22px;text-decoration:none;color:#494247;font-size:.92rem;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+nav a:not(.btn):hover{color:var(--primary);border-bottom-color:var(--amber)}
+.lang{margin-left:20px;margin-right:8px;background:transparent;color:var(--navy);border:1.5px solid #e2c9c8;border-radius:999px;padding:7px 16px;min-height:38px;font:500 .88rem "Noto Sans Sinhala",Poppins,sans-serif;cursor:pointer}
+.lang:hover{border-color:var(--primary);color:var(--primary)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;background:var(--primary);color:#fff;padding:12px 26px;border-radius:999px;font:600 1rem Poppins,"Noto Sans Sinhala",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .18s ease,background-color .18s,border-color .18s,box-shadow .18s,color .18s}
+.btn:hover{background:var(--primary-d);transform:translateY(-2px);box-shadow:0 8px 20px rgba(215,25,32,.25)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--primary);border-color:var(--primary)}
+.btn.ghost:hover{background:var(--primary);color:#fff}
+.btn.amber{background:var(--amber);color:var(--navy);font-weight:700}
+.btn.amber:hover{background:var(--amber-d);box-shadow:0 8px 20px rgba(244,180,0,.35)}
+header .btn{min-height:42px;padding:8px 22px;margin-left:6px}
+
+/* Hero: centred text, a car on a road that drives forward as you scroll */
+.hero{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:calc(100vh - 68px);min-height:calc(100svh - 68px);background:linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,245,244,.20) 100%);color:var(--navy);padding:0;text-align:center;overflow:hidden}
+.hero .wrap{display:flex;align-items:center;justify-content:center;width:100%;flex:1;position:relative;z-index:2;padding-top:24px;padding-bottom:clamp(210px,28vh,280px)}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.12;margin:0 0 18px;font-weight:800;letter-spacing:-.01em;color:var(--navy)}
+.hero h1 span{display:block;color:var(--primary)}
+.hero p{color:var(--mut);max-width:50ch;margin:0 auto 30px;font-size:1.05rem}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero .btn.ghost{background:#fff0ef;color:var(--navy);border-color:#fff0ef}
+.hero .btn.ghost:hover{background:#ffe0de;color:var(--navy);border-color:#ffe0de}
+.scene{--cw:clamp(220px,42vw,520px);position:absolute;z-index:1;left:0;right:0;bottom:0;width:100%;height:calc(var(--cw)*.436 + 44px);margin:0;pointer-events:none}
+.road{position:absolute;z-index:1;left:0;right:0;bottom:0;height:60px;background:#1f2430;border-top:4px solid #12161f}
+.road::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,#fff 0 70px,transparent 70px 140px);opacity:.95}
+.car{position:absolute;z-index:2;left:2vw;bottom:30px;width:var(--cw);will-change:transform;transform:none}
+.car img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+
+/* Sections */
+section{padding:72px 0}
+#home section{background:#fff}
+#home section:nth-of-type(even){background:var(--soft)}
+h2{font-size:clamp(1.55rem,3.8vw,2.2rem);line-height:1.25;margin:0 0 10px;font-weight:700;color:var(--navy)}
+h2::after{content:"";display:block;width:48px;height:4px;border-radius:4px;background:var(--amber);margin-top:12px}
+.sub{color:var(--mut);margin:14px 0 34px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);transition:transform .18s ease,border-color .18s,box-shadow .18s}
+.card h3{margin:0 0 6px;font-size:1.08rem;color:var(--navy)}
+.card p{margin:0;color:var(--mut);font-size:.95rem}
+.card:hover{border-color:#e5b9b7;transform:translateY(-3px);box-shadow:0 10px 28px rgba(25,25,28,.12)}
+.card.course{border-left:5px solid var(--primary);cursor:pointer;position:relative;padding-right:44px}
+.card.course::after{content:"\2192";position:absolute;right:18px;top:20px;color:var(--primary);font-weight:700;opacity:0;transform:translateX(-6px);transition:.2s}
+.card.course:hover::after,.card.course:focus-visible::after{opacity:1;transform:none}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.steps .card{counter-increment:s}
+.steps .card::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;font-weight:700;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+
+/* Forms */
+form{display:grid;gap:14px}
+label{font-size:.9rem;color:var(--mut);font-weight:500}
+input,select,textarea{width:100%;padding:12px 14px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--tx);font:inherit;margin-top:5px;transition:border-color .18s,box-shadow .18s}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(215,25,32,.16)}
+.info p{margin:0 0 16px}
+.info strong{display:block;font-weight:600;color:var(--navy)}
+.info span,.info a:not(.btn){color:var(--mut)}
+.info a.tel{color:var(--primary);font-size:1.4rem;font-weight:700;text-decoration:none}
+.info a.tel:hover{text-decoration:underline}
+
+/* Student photos and exam pages */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.ph{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mut);background:#fff;font-size:.9rem}
+.shot{margin:0}
+.shot img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;box-shadow:var(--shadow);cursor:zoom-in;transition:transform .18s ease}
+.shot img:hover{transform:scale(1.02)}
+.shot figcaption{color:var(--mut);font-size:.85rem;margin-top:6px}
+.examsec{border-top:0;min-height:70vh;background:rgba(255,245,244,.96)!important}
+.bank{display:grid;gap:22px;max-width:760px}
+.qpage{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.qpage figcaption{font-size:.85rem;font-weight:600;color:var(--primary);margin:0 0 8px}
+.qpage img{width:100%;height:auto;display:block;border-radius:8px;cursor:zoom-in;background:#fff}
+.topback{margin:0 0 22px}
+.quiz{max-width:760px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}
+.qz-top{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;color:var(--mut);font-weight:600;margin-bottom:8px}
+.qz-bar{height:8px;background:#fde3e1;border-radius:99px;overflow:hidden;margin-bottom:20px}.qz-bar i{display:block;height:100%;background:var(--primary);transition:width .3s}
+.qz-q{font-size:1.12rem;font-weight:600;color:var(--navy);line-height:1.6;margin:0 0 16px}
+.qz-sign{margin:0 auto 18px;background-repeat:no-repeat;border-radius:10px;max-width:100%}
+.qz-opts{display:grid;gap:10px}
+.qz-opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;background:#fff;font:500 1rem "Noto Sans Sinhala",Poppins,sans-serif;color:#2b2629;line-height:1.55;cursor:pointer;transition:border-color .15s,background .15s}
+.qz-opt b{flex:0 0 28px;height:28px;border-radius:50%;background:#f3eeee;display:grid;place-items:center;font:700 .9rem Poppins,sans-serif}
+.qz-opt:hover:not(:disabled){border-color:var(--primary);background:#fff7f6}
+.qz-opt:disabled{cursor:default}
+.qz-opt.ok{border-color:#1e9e52;background:#eafaf0}.qz-opt.ok b{background:#1e9e52;color:#fff}
+.qz-opt.bad{border-color:var(--primary);background:#fdecec}.qz-opt.bad b{background:var(--primary);color:#fff}
+.qz-fb{font-weight:600;margin:16px 0 0;min-height:1.4em}.qz-fb.ok{color:#1e9e52}.qz-fb.bad{color:var(--primary)}
+.qz-start{display:grid;gap:12px;margin-top:18px}
+.qz-score{font-size:clamp(2.4rem,8vw,3.4rem);font-weight:700;color:var(--primary);margin:6px 0}
+.qz-rev{margin-top:20px;display:grid;gap:12px}.qz-rev div{border-left:4px solid var(--primary);padding:8px 12px;background:#fff7f6;border-radius:8px;font-size:.95rem;line-height:1.6}
+.pages{margin-top:28px;max-width:760px}.pages summary{cursor:pointer;font-weight:600;color:var(--primary);padding:10px 0}.pages .bank{margin-top:12px}
+
+/* Shared small pieces (also used by the admin page) */
+.fb{margin:16px 0 0;color:var(--mut)}
+.qa{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.note{color:var(--mut);font-size:.85rem;margin:12px 0 0}
+.arow{display:grid;gap:10px}
+.card.arow{margin-bottom:16px}
+.arow .arow{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Footer */
+footer{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#17191f 0%,#242630 58%,#19191c 100%);color:rgba(255,255,255,.78);padding:58px 0 112px;font-size:.9rem;text-align:left;border-top:4px solid var(--primary)}
+footer::before{content:"";position:absolute;z-index:-1;width:420px;height:420px;right:-150px;top:-230px;border:1px solid rgba(215,25,32,.35);border-radius:50%;box-shadow:0 0 0 35px rgba(215,25,32,.045),0 0 0 75px rgba(215,25,32,.035)}
+footer .footgrid{display:grid;grid-template-columns:1.5fr 1fr 1.15fr;gap:44px;align-items:start}
+footer .footbrand{display:flex;align-items:center;gap:12px;margin-bottom:15px;color:#fff;font-size:1.25rem;font-weight:800;font-style:italic}
+footer .footbrand img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.18)}
+footer .footbrand b{color:#ff454b}
+footer .footintro{max-width:340px;margin:0;color:rgba(255,255,255,.65);line-height:1.8}
+footer .foothead{margin:4px 0 18px;color:#fff;font-size:1rem;font-weight:700;letter-spacing:.02em}
+footer .footlinks{display:grid;gap:10px}
+footer .footlinks a,footer .footcontact a{width:max-content;max-width:100%;color:rgba(255,255,255,.76);text-decoration:none;transition:color .18s,transform .18s}
+footer .footlinks a:hover,footer .footcontact a:hover{color:#ff6569;transform:translateX(3px)}
+footer .footcontact{display:grid;gap:12px}
+footer .footcontact p{margin:0;color:rgba(255,255,255,.7);line-height:1.65}
+footer .footcontact strong{display:block;color:#fff;font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;margin-bottom:2px}
+footer .footcontact .footphone{color:#fff;font-weight:700;font-size:1.05rem}
+footer .foot-social{display:inline-flex;align-items:center;gap:9px;margin-top:17px;padding:9px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;text-decoration:none;color:#fff;transition:background .18s,border-color .18s}
+footer .foot-social:hover{background:rgba(215,25,32,.18);border-color:var(--primary)}
+footer .foot-social svg{width:18px;height:18px;fill:#fff}
+footer .footbottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,.13);font-size:.8rem;color:rgba(255,255,255,.52)}
+footer .footbottom p{margin:0}
+footer .footbottom a{color:rgba(255,255,255,.65);text-decoration:none}
+footer .footbottom a:hover{color:#fff}
+footer .dev{color:rgba(255,255,255,.52)}
+/* Compact, simplified footer on mobile */
+@media(max-width:700px){
+  footer{padding:30px 0 calc(92px + env(safe-area-inset-bottom))}
+  footer .footgrid{grid-template-columns:1fr;gap:20px}
+  footer .footbrand{grid-column:auto;margin:0;font-size:1.12rem}
+  footer .footbrand img{width:42px;height:42px}
+  footer .footintro,
+  footer .foot-social,
+  footer .footgrid>div:nth-child(2){display:none}
+  footer .footcontact{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.13)}
+  footer .footcontact .foothead{grid-column:1/-1;margin:0;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.58)}
+  footer .footcontact p{font-size:.9rem;line-height:1.5}
+  footer .footcontact strong{font-size:.68rem;margin-bottom:5px}
+  footer .footcontact .footphone{font-size:1rem}
+  footer .footcontact>a{grid-column:1/-1;width:max-content;font-size:.88rem}
+  footer .footbottom{align-items:flex-start;flex-direction:column;gap:7px;margin-top:20px;padding-top:15px;font-size:.72rem;line-height:1.5}
+}
+@media(max-width:380px){
+  footer .footcontact{grid-template-columns:1fr;gap:12px}
+  footer .footcontact .foothead,
+  footer .footcontact>a{grid-column:auto}
+}
+
+/* Call button */
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:var(--navy);padding:13px 22px;border-radius:999px;font:700 .95rem Poppins,"Noto Sans Sinhala",sans-serif;text-decoration:none;box-shadow:0 8px 26px rgba(25,25,28,.35);transition:transform .18s ease,background-color .18s;animation:pop .5s .6s ease both}
+.fab:hover{background:var(--amber-d);transform:translateY(-2px)}
+.fab:active{transform:scale(.97)}
+.fab svg{width:20px;height:20px;fill:currentColor}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+
+/* Image viewer */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(25,25,28,.92);display:flex;align-items:center;justify-content:center;padding:56px 14px 20px;cursor:zoom-out}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 10px 50px rgba(0,0,0,.5)}
+.lb button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.96);color:var(--navy);font:700 1.5rem/1 Poppins,sans-serif;cursor:pointer}
+.lb button:hover{background:var(--amber)}
+
+/* Motion */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.rev.in{opacity:1;transform:none}
+#home:not([hidden]),#examview:not([hidden]){animation:fadeup .35s ease both}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}}
+
+/* Nav on the exam page */
+.homelink{display:none!important}
+body.inexam .homelink{display:inline!important}
+body.inexam nav a.keep[href="#exam-practice"]{display:none!important}
+
+@media(max-width:760px){
+  .hero{min-height:calc(100vh - 68px);min-height:calc(100svh - 68px)}
+  .hero .wrap{padding-top:0;padding-bottom:clamp(150px,25vh,210px)}
+  .scene{--cw:clamp(190px,58vw,340px)}
+  .road{height:44px}
+  .car{bottom:20px;left:0}
+  .two{grid-template-columns:1fr}
+  section{padding:48px 0}
+  nav a:not(.btn):not(.keep){display:none}
+  nav a.keep{margin-left:10px;font-size:.85rem;color:var(--navy)}
+  .lang{margin-left:8px;margin-right:0}
+  header .btn{display:none}
+  .cta .btn{flex:1 1 100%}
+  .card:hover{transform:none}
+  .fab{padding:11px 18px;font-size:.88rem;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:600px){.two2{grid-template-columns:1fr}}
+@media(max-width:480px){.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+
+/* Illustration sits in the open space below the booking intro */
+.book-art{display:block;width:100%;max-width:560px;height:auto;max-height:340px;object-fit:contain;object-position:left center;margin:18px 0 0;mix-blend-mode:multiply}
+@media(max-width:700px){.book-art{display:none}}
+</style>
+</head>
+<body>
+<template id="tpl"><header><div class="wrap">
+  <a class="brand" href="#top"><img src="images/logo.jpg" alt="Asiri Driving School logo"><span><b>A</b>SIRI</span></a>
+  <nav><a href="#courses">Courses</a><a href="#how">How it works</a><a class="keep homelink" href="#top">Home</a><a href="#book">Book</a><a href="#contact">Contact</a><button class="lang" id="lang" type="button" aria-label="Change language">සිංහල</button><a class="btn amber" id="callBtn" href="tel:+94702191641">Call now</a></nav>
+</div></header>
+
+<main id="top">
+<div id="home">
+<div class="hero" id="hero"><div class="wrap">
+  <div>
+    <h1>Learn to drive with confidence. <span>Asiri Driving School</span></h1>
+    <p id="heroP"></p>
+    <div class="cta"><a class="btn" href="#book">Book a lesson</a><a class="btn ghost" href="#courses">See courses</a><a class="btn amber" href="#exam-practice">Exam practice</a></div>
+  </div>
+</div>
+<div class="scene" aria-hidden="true"><div class="car" id="car"><img src="images/car.png" alt="" width="652" height="284" draggable="false"></div><div class="road"></div></div></div>
+
+<section id="courses"><div class="wrap">
+  <h2>Our courses</h2>
+  <p class="sub">Choose the course that fits you.</p>
+  <div class="grid" id="courseGrid"></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <h2>Why learn with us</h2>
+  <p class="sub">Everything is built around making you a safe, calm driver.</p>
+  <div class="grid">
+    <div class="card"><h3>Friendly instructors</h3><p>Clear instructions at your pace, with no pressure.</p></div>
+    <div class="card"><h3>Real road practice</h3><p>Lessons on the roads you will actually drive on.</p></div>
+    <div class="card"><h3>Test preparation</h3><p>Know what to expect for the written and practical tests.</p></div>
+    <div class="card"><h3>Flexible timing</h3><p>Pick lesson times that fit your work or school.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="sub">Four steps from enquiry to licence.</p>
+  <div class="steps">
+    <div class="card"><h3>Contact us</h3><p>Call or send a booking request.</p></div>
+    <div class="card"><h3>Choose a course</h3><p>We match you to the right vehicle and level.</p></div>
+    <div class="card"><h3>Start lessons</h3><p>Learn the basics, then build up to real traffic.</p></div>
+    <div class="card"><h3>Pass your test</h3><p>We prepare you for the test and get you road ready.</p></div>
+  </div>
+</div></section>
+
+<section id="students"><div class="wrap">
+  <h2>Our students</h2>
+  <p class="sub">Proud moments with our past students.</p>
+  <div class="gallery" id="gal"></div>
+  <p style="margin-top:22px"><a class="btn ghost" target="_blank" rel="noopener" data-fb="" href="https://www.facebook.com/p/Asiri-Driving-School-61571548092452/">See more photos on Facebook</a></p>
+</div></section>
+
+<section id="book"><div class="wrap two">
+  <div>
+    <h2>Book a lesson</h2>
+    <p class="sub">Fill in the form and it opens WhatsApp with your message ready to send.</p>
+    <img class="book-art" src="images/driving-lesson-illustration.png" alt="" loading="lazy">
+  </div>
+  <form id="f">
+    <label>Your name<input name="n" required="" autocomplete="name"></label>
+    <label>Phone number<input name="p" type="tel" required="" autocomplete="tel"></label>
+    <label>Your address<input name="a" required="" autocomplete="street-address"></label>
+    <label>Course<select name="c" id="courseSel"></select></label>
+    <label>Message (optional)<textarea name="m"></textarea></label>
+    <button class="btn" type="submit">Send on WhatsApp</button>
+  </form>
+</div></section>
+
+
+<section id="contact"><div class="wrap two info">
+  <div>
+    <h2>Visit or call us</h2>
+    <p class="sub">We would love to hear from you.</p>
+    <p><strong>Address</strong><span id="addr"></span></p>
+    <p><strong>Phone</strong><a class="tel" id="phoneLink" href="tel:+94702191641">070 219 1641</a></p>
+    <p><strong>Opening hours</strong><span id="hours"></span></p>
+  </div>
+  <div style="align-self:start;display:grid;gap:16px"><div class="card">
+    <h3>Get directions</h3>
+    <p style="margin-bottom:16px">Open the location in Google Maps.</p>
+    <a class="btn" id="mapLink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Asiri+Driving+School+Horewela+Junction+Middeniya+Road+Walasmulla">Open map</a>
+  </div>
+  <div class="card"><h3>Follow us on Facebook</h3><p style="margin-bottom:16px">See updates and photos from our students.</p><a class="btn ghost" target="_blank" rel="noopener" data-fb="" href="https://www.facebook.com/p/Asiri-Driving-School-61571548092452/">Visit our page</a></div>
+  </div>
+</div></section>
+</div>
+<div id="examview" hidden=""><section class="examsec"><div class="wrap">
+  <p class="topback"><a class="btn ghost" href="#top">Back to home</a></p>
+  <h2>Get ready for your exam</h2>
+  <p class="sub">Answer road sign and road rule questions and check your score.</p>
+  <div id="quiz" class="quiz" aria-live="polite"></div>
+  <details class="pages"><summary>See the original question pages</summary><div id="bank" class="bank"></div></details>
+  <p style="margin-top:28px"><a class="btn ghost" href="#top">Back to home</a></p>
+</div></section></div>
+<div id="adminview" hidden=""><section class="examsec"><div class="wrap" id="adminRoot"></div></section></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <a class="footbrand" href="#top" aria-label="Asiri Driving School home"><img src="images/logo.jpg" alt="Asiri Driving School logo"><span><b>ASIRI</b> Driving School</span></a>
+        <p class="footintro">Build confidence behind the wheel with patient instructors and practical driving lessons in Walasmulla.</p>
+        <a class="foot-social" target="_blank" rel="noopener" data-fb="" href="https://www.facebook.com/p/Asiri-Driving-School-61571548092452/" aria-label="Visit Asiri Driving School on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>Follow us on Facebook</a>
+      </div>
+      <div>
+        <h3 class="foothead">Explore</h3>
+        <div class="footlinks"><a href="#top">Home</a><a href="#courses">Driving courses</a><a href="#how">How it works</a><a href="#exam-practice">Exam practice</a><a href="#book">Book a lesson</a></div>
+      </div>
+      <div class="footcontact">
+        <h3 class="foothead">Get in touch</h3>
+        <p><strong>Call us</strong><a class="footphone" href="tel:+94702191641">070 219 1641</a></p>
+        <p><strong>Visit us</strong>Horewela Junction, Middeniya Road,<br>Walasmulla</p>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Asiri+Driving+School+Horewela+Junction+Middeniya+Road+Walasmulla" target="_blank" rel="noopener">Get directions →</a>
+      </div>
+    </div>
+    <div class="footbottom"><p>© <span id="y">2026</span> Asiri Driving School, Walasmulla. All rights reserved.</p><p class="dev">Designed &amp; developed by Nobody Creations · <a id="adminLink" href="#admin">Admin</a></p></div>
+  </div>
+</footer>
+<a class="fab" id="callFab" href="tel:+94702191641" aria-label="Call now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg><span>Call now</span></a></template>
+<script id="site-data" type="application/json">{"info": {"phone": "070 219 1641", "wa": "94702191641", "fb": "https://www.facebook.com/p/Asiri-Driving-School-61571548092452/", "addr": ["Horewela Junction, Middeniya Road, Walasmulla", "හොරේවෙල හන්දිය, මිද්දෙණිය පාර, වලස්මුල්ල"], "hours": ["Contact us for opening hours", "විවෘත වේලාවන් සඳහා අප අමතන්න"], "hero": ["Patient instructors and practical lessons in Walasmulla, from your first time behind the wheel to test day.", "වලස්මුල්ලේ ඉවසිලිවන්ත උපදේශකයින් සහ ප්‍රායෝගික පාඩම්, ඔබ පළමුවරට රිය පදවන දින සිට ප්‍රායෝගික පරීක්ෂණ දිනය දක්වා."]}, "bank": ["images/question-page-01.jpg", "images/question-page-02.jpg", "images/question-page-03.jpg", "images/question-page-04.jpg", "images/question-page-05.jpg", "images/question-page-06.jpg", "images/question-page-07.jpg", "images/question-page-08.jpg", "images/question-page-09.jpg", "images/question-page-10.jpg", "images/question-page-11.jpg", "images/question-page-12.jpg", "images/question-page-13.jpg", "images/question-page-14.jpg", "images/question-page-15.jpg", "images/question-page-16.jpg", "images/question-page-17.jpg", "images/question-page-18.jpg", "images/question-page-19.jpg", "images/question-page-20.jpg", "images/question-page-21.jpg", "images/question-page-22.jpg", "images/question-page-23.jpg", "images/question-page-24.jpg", "images/question-page-25.jpg"], "courses": [{"n": ["Motorbike - A", "යතුරුපැදි - A"], "d": ["Balance, control and road skills for new riders.", "නව ධාවකයින් සඳහා සමබරතාව, පාලනය සහ මාර්ග කුසලතා."]}, {"n": ["Three-wheeler - B1", "ත්‍රීරෝද රථ - B1"], "d": ["Practical training for three-wheeler licence applicants.", "ත්‍රීරෝද රථ බලපත්‍ර අයදුම්කරුවන් සඳහා ප්‍රායෝගික පුහුණුව."]}, {"n": ["Light vehicle (van) - B", "සැහැල්ලු වාහන (වෑන්) - B"], "d": ["Manual or auto lessons for beginners and returning drivers, with test preparation.", "ආරම්භකයින් සහ නැවත පැමිණෙන රියදුරන් සඳහා මැනුවල් හෝ ඔටෝ පාඩම්, විභාග සූදානම සහිතව."]}, {"n": ["Motorbike + Three-wheeler (A, B1)", "යතුරුපැදි + ත්‍රීරෝද රථ (A, B1)"], "d": ["Train for motorbike and three-wheeler licences together.", "යතුරුපැදි සහ ත්‍රීරෝද රථ බලපත්‍ර දෙකටම එකට පුහුණුව."]}, {"n": ["Motorbike + Van (A, B)", "යතුරුපැදි + වෑන් (A, B)"], "d": ["Train for motorbike and van licences together.", "යතුරුපැදි සහ වෑන් බලපත්‍ර දෙකටම එකට පුහුණුව."]}, {"n": ["Three-wheeler + Van (B1, B)", "ත්‍රීරෝද රථ + වෑන් (B1, B)"], "d": ["Train for three-wheeler and van licences together.", "ත්‍රීරෝද රථ සහ වෑන් බලපත්‍ර දෙකටම එකට පුහුණුව."]}, {"n": ["All 3 courses (A, B1, B)", "පාඨමාලා තුනම (A, B1, B)"], "d": ["Train for motorbike, three-wheeler and van licences together.", "යතුරුපැදි, ත්‍රීරෝද රථ සහ වෑන් බලපත්‍ර තුනටම එකට පුහුණුව."]}, {"n": ["Refresher lessons", "නැවත පුහුණු පාඩම්"], "d": ["Short sessions to rebuild confidence on busy roads, parking and reversing.", "කාර්යබහුල මාර්ගවල, වාහන නැවැත්වීමේදී සහ පසුපසට ධාවනයේදී විශ්වාසය නැවත ගොඩනගන කෙටි සැසි."]}], "photos": [{"src": "images/student-photo-1.jpg", "cap": ["", ""]}, {"src": "images/student-photo-2.jpg", "cap": ["", ""]}, {"src": "images/student-photo-3.jpg", "cap": ["", ""]}, {"src": "images/student-photo-4.jpg", "cap": ["", ""]}, {"src": "images/student-photo-5.jpg", "cap": ["", ""]}, {"src": "images/student-photo-6.jpg", "cap": ["", ""]}], "pw": {"salt": "593ec4589a7be517f37b9275a6493379", "hash": "5af4a731e001f4a80340ccd26e2e75e44f5c1ef867600fe635f7852326a36445", "it": 150000}}</script>
+<script id="main">var DATA=JSON.parse(document.getElementById('site-data').textContent);
+(function(){var t=document.getElementById('tpl');document.body.insertBefore(t.content.cloneNode(true),t)})();
+
+document.getElementById('y').textContent=new Date().getFullYear();
+var SI={"We would love to hear from you.":"ඔබෙන් අසන්නට අපි කැමතියි.","See more photos on Facebook":"Facebook හි තවත් ඡායාරූප බලන්න","Back to home":"මුල් පිටුවට","Exam practice":"විභාග පුහුණුව","Get ready for your exam":"ඔබේ විභාගයට සූදානම් වන්න","Our students":"අපගේ සිසුන්","Proud moments with our past students.":"අපගේ පැරණි සිසුන් සමඟ ආඩම්බර මොහොතවල්.","Student photo":"සිසු ඡායාරූපය","Follow us on Facebook":"Facebook හි අපව අනුගමනය කරන්න","See updates and photos from our students.":"යාවත්කාලීන සහ සිසුන්ගේ ඡායාරූප බලන්න.","Visit our page":"අපගේ පිටුවට පිවිසෙන්න","Courses":"පාඨමාලා","How it works":"ක්‍රියා කරන ආකාරය","Book":"වෙන්කරන්න","Contact":"සම්බන්ධ වන්න","Call now":"දැන්ම අමතන්න",
+"Learn to drive with confidence.":"විශ්වාසයෙන් රිය පදවන්න ඉගෙන ගන්න.","Asiri Driving School":"ආසිරි රියදුරු පාසල",
+"Patient instructors and practical lessons in Walasmulla, from your first time behind the wheel to test day.":"වලස්මුල්ලේ ඉවසිලිවන්ත උපදේශකයින් සහ ප්‍රායෝගික පාඩම්, ඔබ පළමුවරට රිය පදවන දින සිට ප්‍රායෝගික පරීක්ෂණ දිනය දක්වා.",
+"Book a lesson":"පාඩමක් වෙන්කරන්න","See courses":"පාඨමාලා බලන්න","Our courses":"අපගේ පාඨමාලා","Choose the course that fits you.":"ඔබට ගැලපෙන පාඨමාලාව තෝරාගන්න.",
+"Light vehicle (car)":"සැහැල්ලු වාහන (මෝටර් රථ)","Manual or auto lessons for beginners and returning drivers, with test preparation.":"ආරම්භකයින් සහ නැවත පැමිණෙන රියදුරන් සඳහා මැනුවල් හෝ ඔටෝ පාඩම්, විභාග සූදානම සහිතව.",
+"Motorbike":"යතුරුපැදි","Balance, control and road skills for new riders.":"නව ධාවකයින් සඳහා සමබරතාව, පාලනය සහ මාර්ග කුසලතා.",
+"Three-wheeler":"ත්‍රීරෝද රථ","Practical training for three-wheeler licence applicants.":"ත්‍රීරෝද රථ බලපත්‍ර අයදුම්කරුවන් සඳහා ප්‍රායෝගික පුහුණුව.",
+"Refresher lessons":"නැවත පුහුණු පාඩම්","Short sessions to rebuild confidence on busy roads, parking and reversing.":"කාර්යබහුල මාර්ගවල, වාහන නැවැත්වීමේදී සහ පසුපසට ධාවනයේදී විශ්වාසය නැවත ගොඩනගන කෙටි සැසි.",
+"Why learn with us":"අප සමඟ ඉගෙන ගන්නේ ඇයි","Everything is built around making you a safe, calm driver.":"ඔබව ආරක්ෂිත, සන්සුන් රියදුරෙකු බවට පත් කිරීම අපගේ අරමුණයි.",
+"Friendly instructors":"මිත්‍රශීලී උපදේශකයින්","Clear instructions at your pace, with no pressure.":"පීඩනයක් නැතිව, ඔබේ වේගයට පැහැදිලි උපදෙස්.",
+"Real road practice":"සැබෑ මාර්ග පුහුණුව","Lessons on the roads you will actually drive on.":"ඔබ සැබැවින්ම රිය පදවන මාර්ගවල පාඩම්.",
+"Test preparation":"විභාග සූදානම","Know what to expect for the written and practical tests.":"ලිඛිත සහ ප්‍රායෝගික විභාග සඳහා අපේක්ෂා කළ යුතු දේ දැනගන්න.",
+"Flexible timing":"නම්‍යශීලී වේලාවන්","Pick lesson times that fit your work or school.":"ඔබේ රැකියාවට හෝ පාසලට ගැලපෙන පාඩම් වේලාවන් තෝරන්න.",
+"Four steps from enquiry to licence.":"විමසීමේ සිට බලපත්‍රය දක්වා පියවර හතරක්.","Contact us":"අප අමතන්න","Call or send a booking request.":"අමතන්න හෝ වෙන්කිරීමේ ඉල්ලීමක් එවන්න.",
+"Choose a course":"පාඨමාලාවක් තෝරන්න","We match you to the right vehicle and level.":"ඔබට ගැලපෙන වාහනය සහ මට්ටම අපි තෝරා දෙන්නෙමු.",
+"Start lessons":"පාඩම් ආරම්භ කරන්න","Learn the basics, then build up to real traffic.":"මූලික කරුණු ඉගෙන ගෙන, පසුව සැබෑ ගමනාගමනයට සූදානම් වන්න.",
+"Pass your test":"විභාගය සමත් වන්න","We prepare you for the test and get you road ready.":"අපි ඔබව විභාගයට සූදානම් කර මාර්ගයට සුදානම් කරමු.",
+"Fill in the form and it opens WhatsApp with your message ready to send.":"පෝරමය පුරවන්න, එවිට ඔබේ පණිවිඩය සූදානම්ව WhatsApp විවෘත වේ.",
+"Your name":"ඔබේ නම","Phone number":"දුරකථන අංකය","Home":"මුල් පිටුව","Answer road sign and road rule questions and check your score.":"මාර්ග සංඥා සහ මාර්ග නීති ප්‍රශ්නවලට පිළිතුරු දී ඔබේ ලකුණු බලන්න.","See the original question pages":"මුල් ප්‍රශ්න පිටු බලන්න","Study these question pages. The correct answer is underlined.":"මෙම ප්‍රශ්න පිටු අධ්‍යයනය කරන්න. නිවැරදි පිළිතුර යටින් ඉරක් ඇත.","Your address":"ඔබේ ලිපිනය","Developed by Nobody Creations":"Nobody Creations විසින් සංවර්ධනය කරන ලදී","Course":"පාඨමාලාව","Message (optional)":"පණිවිඩය (අවශ්‍ය නම්)","Send on WhatsApp":"WhatsApp හරහා යවන්න",
+"Visit or call us":"අප හමුවන්න හෝ අමතන්න","Find us at Horewela Junction on Middeniya Road.":"මිද්දෙණිය පාරේ හොරේවෙල හන්දියේ අපව හමුවන්න.",
+"Address":"ලිපිනය","Horewela Junction, Middeniya Road, Walasmulla":"හොරේවෙල හන්දිය, මිද්දෙණිය පාර, වලස්මුල්ල","Phone":"දුරකථන",
+"Opening hours":"විවෘත වේලාවන්","Contact us for opening hours":"විවෘත වේලාවන් සඳහා අප අමතන්න","Get directions":"මාර්ග සැලසුම","Open the location in Google Maps.":"Google Maps හි ස්ථානය විවෘත කරන්න.",
+"Open map":"සිතියම විවෘත කරන්න","Asiri Driving School, Walasmulla":"ආසිරි රියදුරු පාසල, වලස්මුල්ල"};
+var orig=new Map(),lang='en',btn=document.getElementById('lang');
+function apply(l){
+  lang=l;document.documentElement.lang=l==='si'?'si':'en';btn.textContent=l==='si'?'English':'සිංහල';renderDyn();
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode.nodeName;return p==='SCRIPT'||p==='STYLE'||p==='BUTTON'&&n.parentNode.id==='lang'?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n;
+  while(n=w.nextNode()){
+    if(!orig.has(n)){var t=n.nodeValue.trim();if(!SI[t])continue;orig.set(n,n.nodeValue)}
+    var o=orig.get(n);n.nodeValue=l==='si'?o.replace(o.trim(),SI[o.trim()]):o;
+  }
+}
+btn.addEventListener('click',function(){var l=lang==='en'?'si':'en';apply(l);try{localStorage.setItem('asiri-lang',l)}catch(e){}});
+
+function L(p){return(lang==='si'&&p[1])?p[1]:p[0]}
+renderDyn();
+try{if(localStorage.getItem('asiri-lang')==='si')apply('si')}catch(e){}
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.target),t;
+  if(lang==='si'){t='මට රියදුරු පාඩමක් වෙන්කර ගැනීමට අවශ්‍යයි.\nනම: '+d.get('n')+'\nදුරකථන: '+d.get('p')+'\nලිපිනය: '+d.get('a')+'\nපාඨමාලාව: '+d.get('c')+(d.get('m')?'\nපණිවිඩය: '+d.get('m'):'')}
+  else{t='I would like to book a driving lesson.\nName: '+d.get('n')+'\nPhone: '+d.get('p')+'\nAddress: '+d.get('a')+'\nCourse: '+d.get('c')+(d.get('m')?'\nMessage: '+d.get('m'):'')}
+  window.open('https://wa.me/'+DATA.info.wa+'?text='+encodeURIComponent(t),'_blank','noopener');
+});
+
+function $(q){return document.querySelector(q)}
+function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dig(x){return String(x||'').replace(/\D/g,'')}
+function renderDyn(){
+  var I=DATA.info,g=$('#phoneLink'),sel=$('#courseSel'),cur=sel.value,si=lang==='si';
+  $('#addr').textContent=L(I.addr);$('#hours').textContent=L(I.hours);$('#heroP').textContent=L(I.hero);
+  g.textContent=I.phone;g.href='tel:+'+dig(I.wa);$('#callBtn').href='tel:+'+dig(I.wa);$('#callFab').href='tel:+'+dig(I.wa);
+  $('#mapLink').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Asiri Driving School '+I.addr[0]);
+  if(/^https:\/\//.test(I.fb))document.querySelectorAll('[data-fb]').forEach(function(a){a.href=I.fb});
+  $('#courseGrid').innerHTML=DATA.courses.map(function(c){return '<div class="card course" tabindex="0" role="button"><h3>'+esc(L(c.n))+'</h3><p>'+esc(L(c.d))+'</p></div>'}).join('');
+  sel.innerHTML=DATA.courses.map(function(c){return '<option value="'+esc(c.n[0])+'">'+esc(L(c.n))+'</option>'}).join('');if(cur)sel.value=cur;
+  var ph=DATA.photos.filter(function(p){return /^(data:image\/|images\/)/.test(p.src)});
+  $('#gal').innerHTML=ph.length?ph.map(function(p){var c=L(p.cap||['','']);return '<figure class="shot"><img src="'+p.src+'" alt="'+esc(c||(si?'සිසු ඡායාරූපය':'Student photo'))+'" loading="lazy">'+(c?'<figcaption>'+esc(c)+'</figcaption>':'')+'</figure>'}).join(''):[1,2,3,4,5,6].map(function(){return '<div class="ph">'+(si?'සිසු ඡායාරූපය':'Student photo')+'</div>'}).join('');
+  renderQuiz();
+  var bk=DATA.bank||[];
+  $('#bank').innerHTML=bk.map(function(u,i){return '<figure class="qpage"><figcaption>'+(si?'පිටුව ':'Page ')+(i+1)+' / '+bk.length+'</figcaption><img src="'+esc(u)+'" alt="'+(si?'ප්\u200dරශ්න පත්\u200dරයේ පිටුව ':'Question page ')+(i+1)+'" loading="lazy" tabindex="0" role="button" aria-label="'+(si?'විශාල කර බලන්න':'View larger')+'"></figure>'}).join('');
+}
+/* Exam practice quiz (questions live in quiz-data.js) */
+var QZ={st:'start',list:[],i:0,score:0,picked:-1,wrong:[]};
+(function(){var s=document.createElement('script');s.src='quiz-data.js';s.onload=function(){var p=document.createElement('script');p.src='paper-data.js';p.onload=function(){renderQuiz()};document.head.appendChild(p)};document.head.appendChild(s)})();
+function qzPaper(k){return PAPERS[k].q.map(function(x){var b=typeof x[3]==='number'?QUIZ[x[3]]:null;return [b?b[0]:0,x[0],x[1],x[2],b?b[4]:0,typeof x[3]==='string'?x[3]:'']})}
+function qzT(en,si){return document.documentElement.lang==='si'?si:en}
+function qzShuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function qzSign(c){var it=QZ.list[QZ.i];if(it[5])return '<img class="qz-sign" src="'+esc(it[5])+'" alt="'+qzT('Picture for this question','මෙම ප්‍රශ්නයේ රූපය')+'" style="display:block;max-height:220px;width:auto">';if(!c)return '';var w=c[2]-c[0],h=c[3]-c[1],s=Math.min(1.6,220/h,300/w);return '<div class="qz-sign" role="img" aria-label="'+qzT('Picture for this question','මෙම ප්‍රශ්නයේ රූපය')+'" style="width:'+Math.round(w*s)+'px;height:'+Math.round(h*s)+'px;background-image:url(images/question-page-'+('0'+QZ.list[QZ.i][0]).slice(-2)+'.jpg);background-size:'+Math.round(680*s)+'px '+Math.round(960*s)+'px;background-position:-'+Math.round(c[0]*s)+'px -'+Math.round(c[1]*s)+'px"></div>'}
+function renderQuiz(){
+  var el=document.getElementById('quiz');if(!el)return;
+  if(typeof QUIZ==='undefined'||typeof PAPERS==='undefined'){el.innerHTML='<p>'+qzT('Loading questions…','ප්‍රශ්න පූරණය වෙමින්…')+'</p>';return}
+  var h='';
+  if(QZ.st==='start'){
+    h='<h3>'+qzT('Practice test','පුහුණු පරීක්ෂණය')+'</h3><p class="sub" style="margin:6px 0 0">'+qzT('Pick an answer for each question. You will see right away if it is correct.','එක් එක් ප්‍රශ්නයට පිළිතුරක් තෝරන්න. එය නිවැරදිද යන්න වහාම පෙනේ.')+'</p>'+
+      '<div class="qz-start"><button class="btn" type="button" data-qz="start" data-n="20">'+qzT('Quick test – 20 questions','කෙටි පරීක්ෂණය – ප්‍රශ්න 20')+'</button><button class="btn ghost" type="button" data-qz="start" data-n="0">'+qzT('All questions','සියලුම ප්‍රශ්න')+' ('+QUIZ.length+')</button></div>'+
+      '<h3 style="margin-top:28px">'+qzT('Model papers','ආදර්ශ ප්‍රශ්න පත්‍ර')+'</h3><p class="sub" style="margin:6px 0 0">'+qzT('Do a full exam paper, question by question, in the original order.','සම්පූර්ණ විභාග ප්‍රශ්න පත්‍රයක්, මුල් අනුපිළිවෙලින්ම කරන්න.')+'</p>'+
+      '<div class="qz-start">'+PAPERS.map(function(p,k){return '<button class="btn amber" type="button" data-qz="paper" data-n="'+k+'">'+esc(qzT(p.n[0],p.n[1]))+' – '+p.q.length+' '+qzT('questions','ප්‍රශ්න')+'</button>'}).join('')+'</div>';
+  }else if(QZ.st==='q'){
+    var q=QZ.list[QZ.i],n=QZ.list.length,p=QZ.picked;
+    h='<button class="btn ghost" type="button" data-qz="back" style="margin-bottom:14px;padding:8px 14px;font-size:.9em">← '+qzT('Back to exam practice','විභාග පුහුණුවට ආපසු')+'</button>'+
+      '<div class="qz-top"><span>'+qzT('Question','ප්‍රශ්නය')+' '+(QZ.i+1)+' / '+n+'</span><span>'+qzT('Score','ලකුණු')+': '+QZ.score+'</span></div><div class="qz-bar"><i style="width:'+((QZ.i+(p>=0?1:0))/n*100)+'%"></i></div>'+
+      '<p class="qz-q">'+esc(q[1])+'</p>'+qzSign(q[4])+'<div class="qz-opts">'+q[2].map(function(o,k){var c=p<0?'':(k===q[3]-1?' ok':(k===p?' bad':''));return '<button class="qz-opt'+c+'" type="button" data-qz="pick" data-k="'+k+'"'+(p>=0?' disabled':'')+'><b>'+(k+1)+'</b><span>'+esc(o)+'</span></button>'}).join('')+'</div>';
+    if(p>=0){var ok=p===q[3]-1;h+='<p class="qz-fb '+(ok?'ok':'bad')+'">'+(ok?qzT('Correct!','නිවැරදියි!'):qzT('Not quite. The correct answer is ','වැරදියි. නිවැරදි පිළිතුර ')+q[3]+'.')+'</p><div class="qa"><button class="btn" type="button" data-qz="next">'+(QZ.i+1<n?qzT('Next question','ඊළඟ ප්‍රශ්නය'):qzT('See my score','ලකුණු බලන්න'))+'</button></div>'}
+  }else{
+    var n2=QZ.list.length,pc=Math.round(QZ.score/n2*100);
+    h='<h3>'+qzT('Your score','ඔබේ ලකුණු')+'</h3><p class="qz-score">'+QZ.score+' / '+n2+'</p><p>'+(pc>=80?qzT('Great work – you are ready for the exam!','විශිෂ්ටයි – ඔබ විභාගයට සූදානම්!'):pc>=50?qzT('Good effort. Practise a little more.','හොඳ උත්සාහයක්. තව ටිකක් පුහුණු වන්න.'):qzT('Keep practising – you will get there.','දිගටම පුහුණු වන්න – ඔබට හැකියි.'))+'</p>'+
+      '<div class="qa"><button class="btn" type="button" data-qz="again">'+qzT('Back to exam practice','විභාග පුහුණුවට ආපසු')+'</button></div>';
+    if(QZ.wrong.length)h+='<h3 style="margin-top:26px">'+qzT('Questions to review','නැවත බැලිය යුතු ප්‍රශ්න')+'</h3><div class="qz-rev">'+QZ.wrong.map(function(q){return '<div><strong>'+esc(q[1])+'</strong><br>✔ '+esc(q[2][q[3]-1])+'</div>'}).join('')+'</div>';
+  }
+  el.innerHTML=h;
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qz]');if(!b)return;var a=b.getAttribute('data-qz');
+  if(a==='start'){var n=+b.getAttribute('data-n');QZ.list=qzShuffle(QUIZ);if(n)QZ.list=QZ.list.slice(0,n);QZ.i=0;QZ.score=0;QZ.picked=-1;QZ.wrong=[];QZ.st='q'}
+  else if(a==='paper'){QZ.list=qzPaper(+b.getAttribute('data-n'));QZ.i=0;QZ.score=0;QZ.picked=-1;QZ.wrong=[];QZ.st='q'}
+  else if(a==='pick'&&QZ.picked<0){var q=QZ.list[QZ.i];QZ.picked=+b.getAttribute('data-k');if(QZ.picked===q[3]-1)QZ.score++;else QZ.wrong.push(q)}
+  else if(a==='next'){QZ.picked=-1;if(++QZ.i>=QZ.list.length)QZ.st='done'}
+  else if(a==='again'){QZ.st='start'}
+  else if(a==='back'){if(QZ.i===0&&QZ.picked<0||confirm(qzT('Leave this test? Your progress will be lost.','මෙම පරීක්ෂණයෙන් ඉවත් වෙනවාද? ඔබේ ප්‍රගතිය නැති වේ.'))){QZ.st='start';QZ.picked=-1}else return}
+  renderQuiz();var el=document.getElementById('quiz');if(a!=='pick'&&el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+function buildDoc(state){
+  var css=document.getElementById('css').textContent,main=document.getElementById('main').textContent,tpl=document.getElementById('tpl').innerHTML,font=document.getElementById('fontlink').getAttribute('href');
+  var j=JSON.stringify(state).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="theme-color" content="#d71920">\n<link rel="icon" type="image/jpeg" href="images/logo.jpg">\n<title>Asiri Driving School – Walasmulla</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link id="fontlink" rel="stylesheet" href="'+font+'">\n<style id="css">'+css+'</style>\n</head>\n<body>\n<template id="tpl">'+tpl+'</template>\n<script id="site-data" type="application/json">'+j+'<\/script>\n<script id="main">'+main+'<\/script>\n</body>\n</html>';
+}
+var CAN=false,W=null,NOTE='';
+function setP(o,p,v){var k=p.split('.'),i;for(i=0;i<k.length-1;i++)o=o[k[i]];o[k[i]]=v}
+function I2(l,p,a,b){return '<div class="two2"><label>'+l+' (English)<input data-p="'+p+'.0" value="'+esc(a)+'"></label><label>'+l+' (සිංහල)<input data-p="'+p+'.1" value="'+esc(b)+'"></label></div>'}
+function T2(l,p,a,b){return '<div class="two2"><label>'+l+' (English)<textarea data-p="'+p+'.0">'+esc(a)+'</textarea></label><label>'+l+' (සිංහල)<textarea data-p="'+p+'.1">'+esc(b)+'</textarea></label></div>'}
+function shrink(f,max,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(f)}
+var UNL=false;try{UNL=sessionStorage.getItem('asiri-unl')==='1'}catch(e){}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function unhex(h){var a=new Uint8Array(h.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a}
+function hpw(pw,salt,it){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:salt,iterations:it},k,256)}).then(hex)}
+function lockHtml(){return '<h2>Admin</h2><p class="sub">Enter the admin password.</p><div class="arow" style="max-width:360px"><label>Password<input id="pwIn" type="password" autocomplete="current-password"></label><div><button class="btn" type="button" data-act="unlock">Unlock</button> <span id="pwStat" class="fb" style="margin:0"></span></div></div>'}
+function unlock(){var s=$('#pwStat'),v=$('#pwIn').value,p=DATA.pw;if(!window.crypto||!crypto.subtle){s.textContent='This browser cannot check passwords.';return}s.textContent='Checking…';hpw(v,unhex(p.salt),p.it).then(function(h){if(h===p.hash){UNL=true;try{sessionStorage.setItem('asiri-unl','1')}catch(e){}renderAdmin()}else setTimeout(function(){s.textContent='Wrong password.'},800)}).catch(function(){s.textContent='Could not check the password.'})}
+function pwCard(){return '<div class="card arow"><h3>Admin password</h3><p class="note" style="margin:0">'+(W.pw?'A password is set. Enter a new one to change it.':'No password is set yet.')+' Use at least 10 characters. Press Save and publish afterwards.</p><div class="two2"><label>New password<input id="pw1" type="password" autocomplete="new-password"></label><label>Repeat password<input id="pw2" type="password" autocomplete="new-password"></label></div><div><button class="btn ghost" type="button" data-act="setpw">Set password</button> '+(W.pw?'<button class="btn ghost" type="button" data-act="rmpw">Remove password</button> ':'')+'<span id="pwMsg" class="fb" style="margin:0"></span></div></div>'}
+function setPw(){var a=$('#pw1').value,b=$('#pw2').value,m=$('#pwMsg');if(a.length<10){m.textContent='Use at least 10 characters.';return}if(a!==b){m.textContent='The two passwords do not match.';return}if(!window.crypto||!crypto.subtle){m.textContent='This browser cannot set passwords.';return}var salt=crypto.getRandomValues(new Uint8Array(16)),it=150000;hpw(a,salt,it).then(function(h){W.pw={salt:hex(salt),hash:h,it:it};renderAdmin();$('#pwMsg').textContent='Password ready. Press Save and publish to turn it on.'}).catch(function(){m.textContent='Could not set the password.'})}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='pwIn')unlock()});
+function renderAdmin(){
+  var R=$('#adminRoot');
+  if(DATA.pw&&!UNL){R.innerHTML=lockHtml();return}
+  if(!DATA.pw&&!CAN){R.innerHTML='<h2>Admin</h2><p class="sub">Admin login is not set up yet.</p>';return}
+  if(!W){W=JSON.parse(JSON.stringify(DATA));try{var dr=sessionStorage.getItem('asiri-draft');if(dr){if(dr===JSON.stringify(DATA))sessionStorage.removeItem('asiri-draft');else{W=JSON.parse(dr);NOTE='Your unsaved changes from before were restored. Press Save to publish them.'}}}catch(e){}}
+  var I=W.info,h='<h2>Admin</h2><p class="sub">Edit the site below, then press Save and publish. Leave a Sinhala box empty to show the English text instead.</p>'+(NOTE?'<p class="fb">'+esc(NOTE)+'</p>':'')+(CAN?'':'<p class="fb">You are not signed in as an editor in claude.ai, so changes cannot be saved from here.</p>');
+  h+='<div class="card arow"><h3>Contact and site info</h3><div class="two2"><label>Phone shown on the site<input data-p="info.phone" value="'+esc(I.phone)+'"></label><label>Phone and WhatsApp number with country code, digits only<input data-p="info.wa" inputmode="numeric" value="'+esc(I.wa)+'"></label></div><label>Facebook page link<input data-p="info.fb" value="'+esc(I.fb)+'"></label>'+I2('Address','info.addr',I.addr[0],I.addr[1])+I2('Opening hours','info.hours',I.hours[0],I.hours[1])+T2('Intro text on the home page','info.hero',I.hero[0],I.hero[1])+'</div>';
+  h+='<div class="card arow"><h3>Courses</h3>'+W.courses.map(function(c,i){return '<div class="arow">'+I2('Course name','courses.'+i+'.n',c.n[0],c.n[1])+T2('Description','courses.'+i+'.d',c.d[0],c.d[1])+'<div><button class="btn ghost" type="button" data-act="delCourse" data-i="'+i+'">Remove this course</button></div></div>'}).join('')+'<div><button class="btn ghost" type="button" data-act="addCourse">Add a course</button></div></div>';
+  h+='<div class="card arow"><h3>Student photos</h3><label>Add photos<input type="file" accept="image/*" multiple data-act="photos"></label><div class="gallery">'+W.photos.map(function(p,i){return '<div class="arow"><img src="'+p.src+'" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px">'+I2('Caption, optional','photos.'+i+'.cap',p.cap[0],p.cap[1])+'<div><button class="btn ghost" type="button" data-act="delPhoto" data-i="'+i+'">Remove photo</button></div></div>'}).join('')+'</div></div>';
+  h+=pwCard();var mb=(JSON.stringify(W).length/1048576).toFixed(1);
+  h+='<div class="qa"><button class="btn" type="button" data-act="save">Save and publish</button><span id="astat" class="fb" style="margin:0"></span></div><p class="note">Data size: '+mb+' MB of about 14 MB. Photos are shrunk automatically.</p>';
+  R.innerHTML=h;
+}
+function save(){
+  var d=JSON.parse(JSON.stringify(W)),I=d.info,s=$('#astat'),html;
+  d.courses=d.courses.filter(function(c){return c.n[0].trim()});I.wa=dig(I.wa);if(!d.pw)delete d.pw;
+  if(!I.wa){s.textContent='Enter the phone number with country code, digits only.';return}
+  if(!/^https:\/\//.test(I.fb)){s.textContent='The Facebook link must start with https://';return}
+  if(!I.addr[0].trim()){s.textContent='Enter the address in English.';return}
+  try{html=buildDoc(d)}catch(x){s.textContent='Could not prepare the page.';return}
+  if(html.length>14000000){s.textContent='Too much image data. Remove some photos.';return}
+  try{sessionStorage.setItem('asiri-draft',JSON.stringify(d))}catch(x){}
+  s.textContent='Saving…';
+  claude.use('artifact').then(function(a){if(!a)throw{code:'none'};return a.publish(html)}).catch(function(err){var c=err&&err.code;s.textContent=(c==='not_writer'||c==='not_granted'||c==='none'||c==='capability_disabled')?'Saving needs the site owner’s claude.ai login. Open the page in claude.ai as an editor to publish changes.':c==='too_large'?'The page is too large. Remove some photos.':c==='conflict'?'The site was updated by someone else. Reloading…':'Could not save. Please try again.'});
+}
+(function(){var R=$('#adminRoot');
+  function on(e){var p=e.target.dataset&&e.target.dataset.p;if(!p)return;setP(W,p,e.target.value)}
+  R.addEventListener('input',on);R.addEventListener('change',on);
+  R.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!b.dataset.act)return;var a=b.dataset.act,i=+b.dataset.i;
+    if(a==='unlock'){unlock();return}if(a==='setpw'){setPw();return}if(a==='rmpw'){W.pw=null;renderAdmin();return}if(a==='save'){save();return}
+    if(a==='addCourse')W.courses.push({n:['',''],d:['','']});
+    else if(a==='delCourse')W.courses.splice(i,1);
+    else if(a==='delPhoto')W.photos.splice(i,1);
+    renderAdmin()});
+  R.addEventListener('change',function(e){var t=e.target,a=t.dataset&&t.dataset.act;if(!a||!t.files||!t.files.length)return;
+    if(a==='photos'){var fs=Array.prototype.slice.call(t.files),left=fs.length;fs.forEach(function(f){shrink(f,1000,function(u){if(u)W.photos.push({src:u,cap:['','']});if(--left===0)renderAdmin()})})}
+    });
+})();
+try{if(window.claude&&claude.use)claude.use('user').then(function(u){return u?u.canEdit():false}).then(function(ok){CAN=!!ok;route()}).catch(function(){})}catch(e){}
+function route(){
+  var h=window.__h!==undefined?window.__h:location.hash.slice(1),ex=h==='exam-practice',ad=h==='admin';document.body.classList.toggle('inexam',ex);
+  $('#home').hidden=ex||ad;$('#examview').hidden=!ex;$('#adminview').hidden=!ad;
+  document.title=ex?'Exam practice – Asiri Driving School':ad?'Admin – Asiri Driving School':'Asiri Driving School – Walasmulla';
+  if(ad)renderAdmin();
+  var t=!ex&&!ad&&h?document.getElementById(h):null;
+  if(t)t.scrollIntoView({behavior:'smooth'});else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',function(){window.__h=undefined;route()});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;var n=a.getAttribute('href').slice(1);e.preventDefault();window.__h=n;try{if(location.hash.slice(1)!==n)location.hash=n}catch(x){}route()});
+route();
+(function(){var h=document.querySelector('header');function sc(){if(h)h.classList.toggle('scrolled',scrollY>8)}addEventListener('scroll',sc,{passive:true});sc();
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});document.querySelectorAll('#home section .wrap>*,#examview .wrap>*').forEach(function(el){el.classList.add('rev');io.observe(el)})}
+document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.card.course');if(!c)return;var t=(c.querySelector('h3')||{}).textContent,sel=document.querySelector('form select');if(sel&&t)for(var i=0;i<sel.options.length;i++)if(sel.options[i].textContent===t){sel.selectedIndex=i}var b=document.getElementById('book');if(b)b.scrollIntoView({behavior:'smooth'})});
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('course')){e.preventDefault();e.target.click()}});
+})();
+
+
+(function(){var lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');lb.setAttribute('aria-label','Image viewer');lb.innerHTML='<button type="button" aria-label="Close">&times;</button><img alt="">';document.body.appendChild(lb);
+var im=lb.querySelector('img'),last=null;
+function open(t){last=t;im.src=t.getAttribute('src');im.alt=t.getAttribute('alt')||'';lb.hidden=false;document.documentElement.style.overflow='hidden';lb.querySelector('button').focus()}
+function close(){if(lb.hidden)return;lb.hidden=true;im.removeAttribute('src');document.documentElement.style.overflow='';if(last&&last.focus)last.focus()}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#gal img,#bank img');if(t&&!lb.contains(t)){open(t);return}if(!lb.hidden&&lb.contains(e.target))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();return}if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.matches&&e.target.matches('#bank img')){e.preventDefault();open(e.target)}});
+})();
+
+(function(){var hero=document.getElementById('hero'),car=document.getElementById('car');if(!hero||!car)return;
+var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,tick=false;
+function upd(){tick=false;var sc=hero.parentNode,w=hero.clientWidth,hh=hero.offsetHeight;if(!hh||!w)return;
+ var cw=car.offsetWidth,p=still?0:Math.min(1,Math.max(0,(window.pageYOffset||0)/(hh*.9))),x0=-cw*.3,x1=w-cw*.72,x=x0+(x1-x0)*p;
+ car.style.transform='translateX('+x.toFixed(1)+'px)'}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('hashchange',req);addEventListener('load',req);
+document.addEventListener('click',function(){setTimeout(req,60)});upd();
+})();
+</script>
+</body>
+</html>
